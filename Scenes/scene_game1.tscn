@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://bwaox0uqw33je"]
+
+[ext_resource type="PackedScene" uid="uid://dt4w4o4vh6k8v" path="res://Scenes/node_2d.tscn" id="1_crgwi"]
+[ext_resource type="PackedScene" uid="uid://dc04g3ls6riky" path="res://Scenes/character_body_2d.tscn" id="2_1kbyu"]
+[ext_resource type="PackedScene" uid="uid://ctkit61yw0mnl" path="res://Scenes/mapa_pintar.tscn" id="3_map"]
+[ext_resource type="Script" uid="uid://x1txeaoqodef" path="res://Scripts/scene_game1.gd" id="4_level"]
+[ext_resource type="PackedScene" uid="uid://crrlq2ynqok5u" path="res://Scenes/area_2d.tscn" id="5_y2pjo"]
+[ext_resource type="PackedScene" uid="uid://boikomlxvkqdw" path="res://Scenes/platform.tscn" id="6_uo1oc"]
+
+[node name="SceneGame" type="Node2D" unique_id=2134817583]
+script = ExtResource("4_level")
+
+[node name="Map" parent="." unique_id=1481549717 instance=ExtResource("3_map")]
+
+[node name="Slime" parent="." unique_id=800097063 instance=ExtResource("2_1kbyu")]
+position = Vector2(10, 173)
+script = null
+
+[node name="Player" parent="." unique_id=47806828 instance=ExtResource("1_crgwi")]
+position = Vector2(40, 132)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=413036809]
+offset = Vector2(0, -24)
+zoom = Vector2(1.5, 1.5)
+limit_left = 0
+limit_top = -124
+limit_right = 864
+limit_bottom = 320
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0
+
+[node name="Coins" type="Node2D" parent="." unique_id=52630131]
+
+[node name="Coin" parent="Coins" unique_id=1051558618 instance=ExtResource("5_y2pjo")]
+position = Vector2(852, 75)
+
+[node name="Coin2" parent="Coins" unique_id=1314557084 instance=ExtResource("5_y2pjo")]
+position = Vector2(625, 131)
+
+[node name="Coin3" parent="Coins" unique_id=1113220327 instance=ExtResource("5_y2pjo")]
+position = Vector2(585, -29)
+
+[node name="Coin4" parent="Coins" unique_id=1113387053 instance=ExtResource("5_y2pjo")]
+position = Vector2(475, 98)
+
+[node name="Coin5" parent="Coins" unique_id=304044286 instance=ExtResource("5_y2pjo")]
+position = Vector2(325, 74)
+
+[node name="Coin6" parent="Coins" unique_id=2143606237 instance=ExtResource("5_y2pjo")]
+position = Vector2(105, 59)
+
+[node name="Coin7" parent="Coins" unique_id=1756375711 instance=ExtResource("5_y2pjo")]
+position = Vector2(232, 171)
+
+[node name="platforms" type="Node2D" parent="." unique_id=1465782653]
+
+[node name="Platform" parent="platforms" unique_id=1669827519 instance=ExtResource("6_uo1oc")]
+position = Vector2(16, 101)

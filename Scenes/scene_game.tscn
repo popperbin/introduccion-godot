@@ -1,0 +1,272 @@
+[gd_scene format=3 uid="uid://kdxks4ou3ig8"]
+
+[ext_resource type="Script" uid="uid://dy0mb1skqn6nu" path="res://Scripts/scene_game.gd" id="1_game"]
+[ext_resource type="PackedScene" uid="uid://dt4w4o4vh6k8v" path="res://Scenes/node_2d.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://Scenes/coin.tscn" id="3_coin"]
+[ext_resource type="Texture2D" uid="uid://bjwfsbcnuncu" path="res://sprites/platforms.png" id="4_platform"]
+[ext_resource type="FontFile" uid="uid://cxq4b6a74nbm5" path="res://fonts/PixelOperator8.ttf" id="5_font"]
+[ext_resource type="FontFile" uid="uid://dj8gja14mo87v" path="res://fonts/PixelOperator8-Bold.ttf" id="6_bold"]
+[ext_resource type="AudioStream" uid="uid://p32to2bw57jf" path="res://sounds/coin.wav" id="7_coin_sound"]
+[ext_resource type="AudioStream" uid="uid://cq1kgu2u1u7x5" path="res://sounds/power_up.wav" id="8_victory"]
+[ext_resource type="AudioStream" uid="uid://cj6lvs12hupi7" path="res://music/time_for_adventure.mp3" id="9_music"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+bg_color = Color(0.058, 0.085, 0.15, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.56, 0.81, 0.59, 1)
+
+[node name="CoinRun" type="Node2D" unique_id=763283214]
+visible = false
+script = ExtResource("1_game")
+
+[node name="Sky" type="ColorRect" parent="." unique_id=2006478947]
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+color = Color(0.075, 0.105, 0.19, 1)
+
+[node name="Moon" type="Polygon2D" parent="." unique_id=286482333]
+position = Vector2(396, 82)
+color = Color(0.91, 0.84, 0.64, 1)
+polygon = PackedVector2Array(-5, -14, 5, -14, 5, -12, 10, -12, 10, -9, 13, -9, 13, -4, 15, -4, 15, 4, 13, 4, 13, 9, 10, 9, 10, 12, 5, 12, 5, 14, -5, 14, -5, 12, -10, 12, -10, 9, -13, 9, -13, 4, -15, 4, -15, -4, -13, -4, -13, -9, -10, -9, -10, -12, -5, -12)
+
+[node name="FarHills" type="Polygon2D" parent="." unique_id=807585863]
+color = Color(0.14, 0.21, 0.32, 1)
+polygon = PackedVector2Array(0, 170, 56, 126, 96, 152, 142, 107, 201, 164, 253, 126, 324, 169, 377, 133, 420, 161, 480, 122, 480, 270, 0, 270)
+
+[node name="NearHills" type="Polygon2D" parent="." unique_id=844677234]
+color = Color(0.105, 0.16, 0.24, 1)
+polygon = PackedVector2Array(0, 197, 69, 165, 125, 197, 190, 167, 252, 207, 326, 180, 376, 198, 439, 165, 480, 192, 480, 270, 0, 270)
+
+[node name="Platforms" type="Node2D" parent="." unique_id=1584994309]
+
+[node name="LeftBank" type="StaticBody2D" parent="Platforms" unique_id=71711308]
+position = Vector2(0, 224)
+
+[node name="Grass" type="NinePatchRect" parent="Platforms/LeftBank" unique_id=1662400659]
+offset_right = 112.0
+offset_bottom = 16.0
+texture = ExtResource("4_platform")
+region_rect = Rect2(0, 0, 48, 16)
+patch_margin_left = 16
+patch_margin_right = 16
+axis_stretch_horizontal = 1
+
+[node name="Collision" type="CollisionPolygon2D" parent="Platforms/LeftBank" unique_id=728226280]
+polygon = PackedVector2Array(0, 0, 112, 0, 112, 16, 0, 16)
+
+[node name="MiddleBank" type="StaticBody2D" parent="Platforms" unique_id=798287972]
+position = Vector2(152, 224)
+
+[node name="Grass" type="NinePatchRect" parent="Platforms/MiddleBank" unique_id=715671333]
+offset_right = 112.0
+offset_bottom = 16.0
+texture = ExtResource("4_platform")
+region_rect = Rect2(0, 0, 48, 16)
+patch_margin_left = 16
+patch_margin_right = 16
+axis_stretch_horizontal = 1
+
+[node name="Collision" type="CollisionPolygon2D" parent="Platforms/MiddleBank" unique_id=633952579]
+polygon = PackedVector2Array(0, 0, 112, 0, 112, 16, 0, 16)
+
+[node name="RightBank" type="StaticBody2D" parent="Platforms" unique_id=1147226950]
+position = Vector2(312, 224)
+
+[node name="Grass" type="NinePatchRect" parent="Platforms/RightBank" unique_id=1524063911]
+offset_right = 168.0
+offset_bottom = 16.0
+texture = ExtResource("4_platform")
+region_rect = Rect2(0, 0, 48, 16)
+patch_margin_left = 16
+patch_margin_right = 16
+axis_stretch_horizontal = 1
+
+[node name="Collision" type="CollisionPolygon2D" parent="Platforms/RightBank" unique_id=400569915]
+polygon = PackedVector2Array(0, 0, 168, 0, 168, 16, 0, 16)
+
+[node name="LowerLeft" type="StaticBody2D" parent="Platforms" unique_id=1932464276]
+position = Vector2(70, 166)
+
+[node name="Grass" type="NinePatchRect" parent="Platforms/LowerLeft" unique_id=427704225]
+offset_right = 68.0
+offset_bottom = 16.0
+texture = ExtResource("4_platform")
+region_rect = Rect2(0, 0, 48, 16)
+patch_margin_left = 16
+patch_margin_right = 16
+axis_stretch_horizontal = 1
+
+[node name="Collision" type="CollisionPolygon2D" parent="Platforms/LowerLeft" unique_id=1921024809]
+polygon = PackedVector2Array(0, 0, 68, 0, 68, 16, 0, 16)
+one_way_collision = true
+
+[node name="UpperLeft" type="StaticBody2D" parent="Platforms" unique_id=608249280]
+position = Vector2(168, 135)
+
+[node name="Grass" type="NinePatchRect" parent="Platforms/UpperLeft" unique_id=867111336]
+offset_right = 72.0
+offset_bottom = 16.0
+texture = ExtResource("4_platform")
+region_rect = Rect2(0, 0, 48, 16)
+patch_margin_left = 16
+patch_margin_right = 16
+axis_stretch_horizontal = 1
+
+[node name="Collision" type="CollisionPolygon2D" parent="Platforms/UpperLeft" unique_id=90397285]
+polygon = PackedVector2Array(0, 0, 72, 0, 72, 16, 0, 16)
+one_way_collision = true
+
+[node name="LowerRight" type="StaticBody2D" parent="Platforms" unique_id=515543869]
+position = Vector2(276, 161)
+
+[node name="Grass" type="NinePatchRect" parent="Platforms/LowerRight" unique_id=36356564]
+offset_right = 68.0
+offset_bottom = 16.0
+texture = ExtResource("4_platform")
+region_rect = Rect2(0, 0, 48, 16)
+patch_margin_left = 16
+patch_margin_right = 16
+axis_stretch_horizontal = 1
+
+[node name="Collision" type="CollisionPolygon2D" parent="Platforms/LowerRight" unique_id=901144786]
+polygon = PackedVector2Array(0, 0, 68, 0, 68, 16, 0, 16)
+one_way_collision = true
+
+[node name="UpperRight" type="StaticBody2D" parent="Platforms" unique_id=1472945301]
+position = Vector2(356, 122)
+
+[node name="Grass" type="NinePatchRect" parent="Platforms/UpperRight" unique_id=2126700240]
+offset_right = 84.0
+offset_bottom = 16.0
+texture = ExtResource("4_platform")
+region_rect = Rect2(0, 0, 48, 16)
+patch_margin_left = 16
+patch_margin_right = 16
+axis_stretch_horizontal = 1
+
+[node name="Collision" type="CollisionPolygon2D" parent="Platforms/UpperRight" unique_id=259901994]
+polygon = PackedVector2Array(0, 0, 84, 0, 84, 16, 0, 16)
+one_way_collision = true
+
+[node name="Coins" type="Node2D" parent="." unique_id=620453794]
+
+[node name="Coin1" parent="Coins" unique_id=482896488 instance=ExtResource("3_coin")]
+position = Vector2(48, 211)
+
+[node name="Coin2" parent="Coins" unique_id=2045566988 instance=ExtResource("3_coin")]
+position = Vector2(206, 211)
+
+[node name="Coin3" parent="Coins" unique_id=1578690932 instance=ExtResource("3_coin")]
+position = Vector2(425, 211)
+
+[node name="Coin4" parent="Coins" unique_id=461311676 instance=ExtResource("3_coin")]
+position = Vector2(104, 153)
+
+[node name="Coin5" parent="Coins" unique_id=912832717 instance=ExtResource("3_coin")]
+position = Vector2(204, 122)
+
+[node name="Coin6" parent="Coins" unique_id=1263480716 instance=ExtResource("3_coin")]
+position = Vector2(310, 148)
+
+[node name="Coin7" parent="Coins" unique_id=1791568068 instance=ExtResource("3_coin")]
+position = Vector2(398, 109)
+
+[node name="Player" parent="." unique_id=2075194727 instance=ExtResource("2_player")]
+position = Vector2(23, 205)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=730003630]
+
+[node name="TopBar" type="ColorRect" parent="HUD" unique_id=163637986]
+offset_right = 480.0
+offset_bottom = 58.0
+mouse_filter = 2
+color = Color(0.056, 0.077, 0.138, 1)
+
+[node name="Rule" type="ColorRect" parent="HUD" unique_id=2042470324]
+offset_top = 57.0
+offset_right = 480.0
+offset_bottom = 58.0
+mouse_filter = 2
+color = Color(0.21, 0.31, 0.43, 1)
+
+[node name="Title" type="Label" parent="HUD" unique_id=2086077804]
+offset_left = 16.0
+offset_top = 10.0
+offset_right = 336.0
+theme_override_colors/font_color = Color(1, 0.86, 0.54, 1)
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 16
+text = "Salto del caballero"
+
+[node name="Hint" type="Label" parent="HUD" unique_id=1988455125]
+offset_left = 16.0
+offset_top = 35.0
+offset_right = 464.0
+theme_override_colors/font_color = Color(0.79, 0.85, 0.94, 1)
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 8
+text = "Flechas/A-D: mover   Espacio: saltar   R: reiniciar"
+
+[node name="Counter" type="Label" parent="HUD" unique_id=888270208]
+offset_left = 350.0
+offset_top = 13.0
+offset_right = 464.0
+theme_override_colors/font_color = Color(0.73, 0.94, 0.72, 1)
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 8
+text = "00 / 07"
+horizontal_alignment = 2
+
+[node name="WinPanel" type="Panel" parent="HUD" unique_id=1436930694]
+visible = false
+offset_left = 108.0
+offset_top = 86.0
+offset_right = 372.0
+offset_bottom = 193.0
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="Title" type="Label" parent="HUD/WinPanel" unique_id=1891528446]
+layout_mode = 0
+offset_top = 12.0
+offset_right = 264.0
+theme_override_colors/font_color = Color(1, 0.86, 0.54, 1)
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 16
+text = "¡Ganaste!"
+horizontal_alignment = 1
+
+[node name="Message" type="Label" parent="HUD/WinPanel" unique_id=1410903058]
+layout_mode = 0
+offset_top = 40.0
+offset_right = 264.0
+theme_override_fonts/font = ExtResource("5_font")
+theme_override_font_sizes/font_size = 8
+text = "Recogiste todas las monedas."
+horizontal_alignment = 1
+
+[node name="Restart" type="Button" parent="HUD/WinPanel" unique_id=1051297437]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 63.0
+offset_right = 210.0
+offset_bottom = 92.0
+theme_override_fonts/font = ExtResource("6_bold")
+theme_override_font_sizes/font_size = 8
+text = "Volver a jugar"
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="." unique_id=359104349]
+stream = ExtResource("7_coin_sound")
+volume_db = -10.0
+
+[node name="VictorySound" type="AudioStreamPlayer" parent="." unique_id=333811693]
+stream = ExtResource("8_victory")
+volume_db = -10.0
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1357919217]
+stream = ExtResource("9_music")
+volume_db = -22.0
+autoplay = true
