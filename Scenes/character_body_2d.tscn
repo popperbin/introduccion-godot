@@ -188,6 +188,7 @@ animations = [{
 }]
 
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=800097063]
+collision_layer = 4
 script = ExtResource("1_it8n0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=986430361]
@@ -201,3 +202,7 @@ sprite_frames = SubResource("SpriteFrames_7me2p")
 animation = &"hit"
 autoplay = "idle"
 frame_progress = 0.974864
+
+[node name="GroundRay" type="RayCast2D" parent="."]
+enabled = false
+target_position = Vector2(0, 13)

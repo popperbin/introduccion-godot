@@ -1,17 +1,17 @@
 extends Area2D
 
+var collected := false
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+@onready var pickup_sound: AudioStreamPlayer = $PickupSound
 
 
-func _on_body_entered(body: Node2D) -> void:
-	print("",body.name)
+func _on_body_entered(_body: Node2D) -> void:
+	if collected:
+		return
+
+	collected = true
+	hide()
+	set_deferred("monitoring", false)
+	pickup_sound.play()
+	await pickup_sound.finished
 	queue_free()
-	pass # Replace with function body.

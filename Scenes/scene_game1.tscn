@@ -6,6 +6,8 @@
 [ext_resource type="Script" uid="uid://x1txeaoqodef" path="res://Scripts/scene_game1.gd" id="4_level"]
 [ext_resource type="PackedScene" uid="uid://crrlq2ynqok5u" path="res://Scenes/area_2d.tscn" id="5_y2pjo"]
 [ext_resource type="PackedScene" uid="uid://boikomlxvkqdw" path="res://Scenes/platform.tscn" id="6_uo1oc"]
+[ext_resource type="AudioStream" uid="uid://cj6lvs12hupi7" path="res://music/time_for_adventure.mp3" id="7_music"]
+[ext_resource type="FontFile" path="res://fonts/PixelOperator8.ttf" id="8_font"]
 
 [sub_resource type="Animation" id="Animation_elevador"]
 resource_name = "mover"
@@ -89,14 +91,28 @@ _data = {&"mover": SubResource("Animation_torre")}
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kill"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
+content_margin_left = 6.0
+content_margin_top = 5.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+bg_color = Color(0.09, 0.11, 0.17, 0.9)
+
 [node name="SceneGame" type="Node2D" unique_id=2134817583]
 script = ExtResource("4_level")
 
 [node name="Map" parent="." unique_id=1481549717 instance=ExtResource("3_map")]
 
-[node name="Slime" parent="." unique_id=800097063 instance=ExtResource("2_1kbyu")]
-position = Vector2(10, 173)
-script = null
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="SlimeForest" parent="Enemies" unique_id=800097063 instance=ExtResource("2_1kbyu")]
+position = Vector2(100, 168)
+
+[node name="SlimeBridge" parent="Enemies" instance=ExtResource("2_1kbyu")]
+position = Vector2(788, 70)
+
+[node name="SlimeTower" parent="Enemies" instance=ExtResource("2_1kbyu")]
+position = Vector2(1576, 53)
 
 [node name="Player" parent="." unique_id=47806828 instance=ExtResource("1_crgwi")]
 position = Vector2(40, 132)
@@ -113,6 +129,8 @@ position_smoothing_speed = 8.0
 
 [node name="kill_zone" type="Area2D" parent="."]
 position = Vector2(0, 300)
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kill_zone"]
 shape = SubResource("WorldBoundaryShape2D_kill")
@@ -194,5 +212,26 @@ position = Vector2(1272, 90)
 libraries = {&"": SubResource("AnimationLibrary_torre")}
 autoplay = "mover"
 callback_mode_process = 0
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_music")
+volume_db = -17.0
+autoplay = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="HealthPanel" type="PanelContainer" parent="HUD"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 106.0
+offset_bottom = 28.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_health")
+
+[node name="HealthLabel" type="Label" parent="HUD/HealthPanel"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_font")
+theme_override_font_sizes/font_size = 8
+text = "Vida: 3 / 3"
 
 [connection signal="body_entered" from="kill_zone" to="." method="_on_kill_zone_body_entered"]

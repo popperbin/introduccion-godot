@@ -227,6 +227,7 @@ animations = [{
 radius = 5.0
 
 [node name="Player" type="CharacterBody2D" unique_id=47806828]
+collision_layer = 2
 script = ExtResource("2_player")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=844511760]
@@ -241,3 +242,33 @@ shape = SubResource("CircleShape2D_uh8xd")
 [node name="JumpSound" type="AudioStreamPlayer" parent="." unique_id=643024883]
 stream = ExtResource("3_jump")
 volume_db = -12.0
+
+[node name="AttackRay" type="RayCast2D" parent="."]
+position = Vector2(0, 7)
+enabled = false
+target_position = Vector2(23, 0)
+collision_mask = 5
+hit_from_inside = true
+
+[node name="AttackFlash" type="Line2D" parent="AttackRay"]
+visible = false
+points = PackedVector2Array(5, 0, 23, 0)
+width = 2.0
+default_color = Color(1, 0.86, 0.45, 1)
+
+[node name="AttackCooldown" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 7)
+shape = SubResource("CircleShape2D_uh8xd")
+
+[node name="DamageCooldown" type="Timer" parent="."]
+wait_time = 0.75
+one_shot = true
