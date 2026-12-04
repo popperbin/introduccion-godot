@@ -87,6 +87,8 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_torre"]
 _data = {&"mover": SubResource("Animation_torre")}
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kill"]
+
 [node name="SceneGame" type="Node2D" unique_id=2134817583]
 script = ExtResource("4_level")
 
@@ -108,6 +110,12 @@ limit_right = 1696
 limit_bottom = 320
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+
+[node name="kill_zone" type="Area2D" parent="."]
+position = Vector2(0, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kill_zone"]
+shape = SubResource("WorldBoundaryShape2D_kill")
 
 [node name="Coins" type="Node2D" parent="." unique_id=52630131]
 
@@ -186,3 +194,5 @@ position = Vector2(1272, 90)
 libraries = {&"": SubResource("AnimationLibrary_torre")}
 autoplay = "mover"
 callback_mode_process = 0
+
+[connection signal="body_entered" from="kill_zone" to="." method="_on_kill_zone_body_entered"]
