@@ -47,6 +47,46 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_puente"]
 _data = {&"mover": SubResource("Animation_puente")}
 
+[sub_resource type="Animation" id="Animation_hielo"]
+resource_name = "mover"
+length = 2.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1039, 100), Vector2(1121, 100)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hielo"]
+_data = {&"mover": SubResource("Animation_hielo")}
+
+[sub_resource type="Animation" id="Animation_torre"]
+resource_name = "mover"
+length = 3.5
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1272, 90), Vector2(1272, -40)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_torre"]
+_data = {&"mover": SubResource("Animation_torre")}
+
 [node name="SceneGame" type="Node2D" unique_id=2134817583]
 script = ExtResource("4_level")
 
@@ -64,7 +104,7 @@ offset = Vector2(0, -24)
 zoom = Vector2(1.5, 1.5)
 limit_left = 0
 limit_top = -124
-limit_right = 864
+limit_right = 1696
 limit_bottom = 320
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
@@ -92,6 +132,27 @@ position = Vector2(105, 59)
 [node name="Coin7" parent="Coins" unique_id=1756375711 instance=ExtResource("5_y2pjo")]
 position = Vector2(232, 171)
 
+[node name="Coin8" parent="Coins" instance=ExtResource("5_y2pjo")]
+position = Vector2(888, 66)
+
+[node name="Coin9" parent="Coins" instance=ExtResource("5_y2pjo")]
+position = Vector2(968, 80)
+
+[node name="Coin10" parent="Coins" instance=ExtResource("5_y2pjo")]
+position = Vector2(1080, 62)
+
+[node name="Coin11" parent="Coins" instance=ExtResource("5_y2pjo")]
+position = Vector2(1224, 50)
+
+[node name="Coin12" parent="Coins" instance=ExtResource("5_y2pjo")]
+position = Vector2(1344, -46)
+
+[node name="Coin13" parent="Coins" instance=ExtResource("5_y2pjo")]
+position = Vector2(1464, 18)
+
+[node name="Coin14" parent="Coins" instance=ExtResource("5_y2pjo")]
+position = Vector2(1640, 50)
+
 [node name="platforms" type="Node2D" parent="." unique_id=1465782653]
 
 [node name="Platform" parent="platforms" unique_id=1669827519 instance=ExtResource("6_uo1oc")]
@@ -107,5 +168,21 @@ position = Vector2(383, 148)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="platforms/PlatformBridge"]
 libraries = {&"": SubResource("AnimationLibrary_puente")}
+autoplay = "mover"
+callback_mode_process = 0
+
+[node name="PlatformIce" parent="platforms" instance=ExtResource("6_uo1oc")]
+position = Vector2(1039, 100)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platforms/PlatformIce"]
+libraries = {&"": SubResource("AnimationLibrary_hielo")}
+autoplay = "mover"
+callback_mode_process = 0
+
+[node name="PlatformTower" parent="platforms" instance=ExtResource("6_uo1oc")]
+position = Vector2(1272, 90)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="platforms/PlatformTower"]
+libraries = {&"": SubResource("AnimationLibrary_torre")}
 autoplay = "mover"
 callback_mode_process = 0
